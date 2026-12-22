@@ -316,6 +316,9 @@ var _missile_mat: StandardMaterial3D
 
 
 func _ready() -> void:
+	var editor_preview := get_node_or_null("EditorPreview")
+	if editor_preview != null:
+		editor_preview.free()
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 	_setup_environment()
 	head_mat = Build.emissive(Build.hex(0xfff6c0), Build.hex(0xfff6c0), 0.06)
