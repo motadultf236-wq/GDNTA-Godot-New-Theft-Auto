@@ -1,13 +1,18 @@
 [gd_scene format=3 uid="uid://dng8b6qtdo2k5"]
 
 [ext_resource type="Script" uid="uid://clbvpbjd08md6" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://assets/characters/peter/scene.gltf" id="2_player"]
+[ext_resource type="PackedScene" path="res://assets/characters/ubc/male.gltf" id="3_npc_male"]
+[ext_resource type="PackedScene" path="res://assets/characters/ubc/female.gltf" id="4_npc_female"]
+[ext_resource type="PackedScene" path="res://assets/characters/vip_suit/scene.gltf" id="5_vip"]
+[ext_resource type="PackedScene" path="res://assets/characters/guard_suit/scene.gltf" id="6_guard"]
+[ext_resource type="PackedScene" path="res://assets/characters/nathan/scene.gltf" id="7_nathan"]
 [ext_resource type="PackedScene" path="res://assets/characters/ironman.glb" id="8_iron_suit"]
 [ext_resource type="PackedScene" path="res://assets/vehicles/mclaren_mcl35m/scene.gltf" id="9_f1"]
 [ext_resource type="PackedScene" path="res://assets/vehicles/plane_787/scene.gltf" id="10_plane"]
 [ext_resource type="PackedScene" path="res://assets/vehicles/blackhawk/scene.gltf" id="11_helicopter"]
 [ext_resource type="PackedScene" path="res://assets/vehicles/shuttle/scene.gltf" id="12_shuttle"]
 [ext_resource type="PackedScene" path="res://assets/vehicles/spacecraft/scene.gltf" id="13_spacecraft"]
-[ext_resource type="Script" path="res://scripts/editor_people_preview.gd" id="14_people_preview"]
 
 [sub_resource type="Environment" id="Environment_preview"]
 background_mode = 1
@@ -401,7 +406,30 @@ position = Vector3(35, 4.3, -2)
 
 [node name="People" type="Node3D" parent="EditorPreview"]
 position = Vector3(0, 0, 9)
-script = ExtResource("14_people_preview")
+
+[node name="Player_Peter" parent="EditorPreview/People" instance=ExtResource("2_player")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.03, 1.03, 1.03)
+
+[node name="NPC_Civilian_Male" parent="EditorPreview/People" instance=ExtResource("3_npc_male")]
+position = Vector3(-4, 0, 1)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="NPC_Civilian_Female" parent="EditorPreview/People" instance=ExtResource("4_npc_female")]
+position = Vector3(4, 0, 1)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="NPC_VIP" parent="EditorPreview/People" instance=ExtResource("5_vip")]
+position = Vector3(-8, 0, 5)
+scale = Vector3(0.576, 0.576, 0.576)
+
+[node name="NPC_Bodyguard" parent="EditorPreview/People" instance=ExtResource("6_guard")]
+position = Vector3(8, 0, 5)
+scale = Vector3(0.1095, 0.1095, 0.1095)
+
+[node name="NPC_Walking_Civilian" parent="EditorPreview/People" instance=ExtResource("7_nathan")]
+position = Vector3(0, 0, 7)
+scale = Vector3(0.0102, 0.0102, 0.0102)
 
 [node name="Iron_Suit_Showcase" parent="EditorPreview/People" instance=ExtResource("8_iron_suit")]
 position = Vector3(12, 0, 2)

@@ -1,4 +1,3 @@
-@tool
 class_name Human
 ## Spawns the realistic humans used for the player, NPCs, cops, VIPs and guards.
 ##

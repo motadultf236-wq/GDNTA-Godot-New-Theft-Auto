@@ -28,6 +28,8 @@ const W_PRICE := 240
 var _root: Control
 var _list_cash: Label
 var _rows: Array = []
+var _thumbnails: Array[TextureRect] = []
+var _thumbnails_loaded := false
 var _open := false
 
 
@@ -113,10 +115,10 @@ func _build_row(idx: int) -> PanelContainer:
 
 	# Rendered thumbnail of the actual in-game car.
 	var img := TextureRect.new()
-	img.texture = load("res://assets/thumbs/car_%d.png" % idx)
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	img.custom_minimum_size = Vector2(176, 110)
+	_thumbnails.append(img)
 	var ib := StyleBoxFlat.new()
 	ib.bg_color = Color(0.07, 0.08, 0.10, 1.0)
 	ib.set_corner_radius_all(4)
@@ -148,10 +150,29 @@ func _build_row(idx: int) -> PanelContainer:
 
 # ---------------- Navigation ----------------
 func open() -> void:
+	if not _thumbnails_loaded and not _load_thumbnails():
+		return
 	_open = true
 	_root.visible = true
 	_refresh()
 	UiNav.apply.call_deferred(_root)
+
+
+func _load_thumbnails() -> bool:
+	var loaded: Array[Texture2D] = []
+	for i in _thumbnails.size():
+		var path := "res://assets/thumbs/car_%d.png" % i
+		var texture := ResourceLoader.load(path) as Texture2D
+		if texture == null:
+			for thumbnail in _thumbnails:
+				thumbnail.texture = null
+			push_error("Dealership thumbnail failed to load: %s" % path)
+			return false
+		loaded.append(texture)
+	for i in loaded.size():
+		_thumbnails[i].texture = loaded[i]
+	_thumbnails_loaded = true
+	return true
 
 
 func _close() -> void:
