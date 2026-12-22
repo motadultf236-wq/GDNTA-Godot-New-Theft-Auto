@@ -42,8 +42,10 @@ control onto the Moon (or back to Earth) wherever you choose to set down.
 3. Press **F5** (Run Project). At the boot screen pick **NEW GAME**, or
    **CONTINUE** if you have a save.
 
-`scenes/main.tscn` includes a small, editor-visible city block preview. At
-runtime the preview is replaced by the full procedural city.
+`scenes/main.tscn` includes an editor-visible city block, vehicle gallery, and
+character examples. The preview uses the same character builder and walk
+animation code as gameplay; at runtime it is replaced by the full procedural
+city and live game systems.
 
 > If you run inside the editor's embedded game view, fullscreen fills that
 > panel. For true monitor fullscreen, run the exported `.app`, or turn off

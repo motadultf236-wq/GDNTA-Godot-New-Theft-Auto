@@ -1,3 +1,4 @@
+@tool
 class_name Build
 ## Static helpers for procedural mesh construction.
 
