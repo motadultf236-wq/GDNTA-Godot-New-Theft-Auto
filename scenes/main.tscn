@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://dng8b6qtdo2k5"]
 
 [ext_resource type="Script" uid="uid://clbvpbjd08md6" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://assets/characters/peter/scene.gltf" id="2_player"]
+[ext_resource type="PackedScene" path="res://assets/characters/ubc/male.gltf" id="3_npc_male"]
+[ext_resource type="PackedScene" path="res://assets/characters/ubc/female.gltf" id="4_npc_female"]
+[ext_resource type="PackedScene" path="res://assets/characters/vip_suit/scene.gltf" id="5_vip"]
+[ext_resource type="PackedScene" path="res://assets/characters/guard_suit/scene.gltf" id="6_guard"]
+[ext_resource type="PackedScene" path="res://assets/characters/nathan/scene.gltf" id="7_nathan"]
+[ext_resource type="PackedScene" path="res://assets/characters/ironman.glb" id="8_iron_suit"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/mclaren_mcl35m/scene.gltf" id="9_f1"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/plane_787/scene.gltf" id="10_plane"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/blackhawk/scene.gltf" id="11_helicopter"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/shuttle/scene.gltf" id="12_shuttle"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/spacecraft/scene.gltf" id="13_spacecraft"]
 
 [sub_resource type="Environment" id="Environment_preview"]
 background_mode = 1
@@ -61,8 +73,46 @@ albedo_color = Color(0.63, 0.12, 0.09, 1)
 metallic = 0.35
 roughness = 0.32
 
+[sub_resource type="StandardMaterial3D" id="Material_car_gold"]
+albedo_color = Color(0.72, 0.49, 0.13, 1)
+metallic = 0.32
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Material_car_blue"]
+albedo_color = Color(0.12, 0.25, 0.43, 1)
+metallic = 0.35
+roughness = 0.34
+
+[sub_resource type="StandardMaterial3D" id="Material_car_silver"]
+albedo_color = Color(0.62, 0.66, 0.68, 1)
+metallic = 0.45
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="Material_car_black"]
+albedo_color = Color(0.09, 0.1, 0.12, 1)
+metallic = 0.32
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Material_car_white"]
+albedo_color = Color(0.86, 0.85, 0.8, 1)
+metallic = 0.24
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="Material_tank"]
+albedo_color = Color(0.28, 0.32, 0.23, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Material_tire"]
+albedo_color = Color(0.045, 0.05, 0.055, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Material_boat"]
+albedo_color = Color(0.78, 0.81, 0.78, 1)
+metallic = 0.12
+roughness = 0.42
+
 [sub_resource type="BoxMesh" id="Box_ground"]
-size = Vector3(180, 0.4, 180)
+size = Vector3(220, 0.4, 220)
 
 [sub_resource type="BoxMesh" id="Box_main_road"]
 size = Vector3(15, 0.12, 120)
@@ -118,6 +168,65 @@ height = 3.2
 radius = 1.8
 height = 3.6
 
+[sub_resource type="BoxMesh" id="Box_car_suv"]
+size = Vector3(2.15, 1.05, 4.25)
+
+[sub_resource type="BoxMesh" id="Box_car_coupe"]
+size = Vector3(1.95, 0.52, 4.05)
+
+[sub_resource type="BoxMesh" id="Box_car_hyper"]
+size = Vector3(2.08, 0.42, 4.65)
+
+[sub_resource type="BoxMesh" id="Box_car_roof_suv"]
+size = Vector3(1.75, 0.82, 2.25)
+
+[sub_resource type="BoxMesh" id="Box_bike_body"]
+size = Vector3(0.55, 0.52, 1.95)
+
+[sub_resource type="BoxMesh" id="Box_bike_seat"]
+size = Vector3(0.5, 0.2, 0.9)
+
+[sub_resource type="CylinderMesh" id="Cylinder_bike_tire"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.25
+
+[sub_resource type="BoxMesh" id="Box_tank_hull"]
+size = Vector3(2.6, 0.95, 4.4)
+
+[sub_resource type="BoxMesh" id="Box_tank_track"]
+size = Vector3(0.7, 1.0, 5.0)
+
+[sub_resource type="CylinderMesh" id="Cylinder_tank_turret"]
+top_radius = 0.75
+bottom_radius = 0.7
+height = 0.9
+
+[sub_resource type="CylinderMesh" id="Cylinder_tank_barrel"]
+top_radius = 0.12
+bottom_radius = 0.16
+height = 3.4
+
+[sub_resource type="BoxMesh" id="Box_boat_hull"]
+size = Vector3(2.8, 0.9, 7.5)
+
+[sub_resource type="BoxMesh" id="Box_boat_cabin"]
+size = Vector3(1.8, 1.0, 1.8)
+
+[sub_resource type="BoxMesh" id="Box_jetski"]
+size = Vector3(0.85, 0.7, 2.8)
+
+[sub_resource type="CylinderMesh" id="Cylinder_submarine"]
+top_radius = 0.82
+bottom_radius = 0.82
+height = 5.8
+
+[sub_resource type="BoxMesh" id="Box_buggy"]
+size = Vector3(1.8, 0.55, 2.7)
+
+[sub_resource type="BoxMesh" id="Box_buggy_roof"]
+size = Vector3(1.45, 0.12, 1.4)
+
 [node name="Main" type="Node3D" unique_id=979541059]
 script = ExtResource("1_game")
 
@@ -132,9 +241,9 @@ light_energy = 1.4
 shadow_enabled = true
 
 [node name="PreviewCamera" type="Camera3D" parent="EditorPreview"]
-transform = Transform3D(0.766044, -0.212012, 0.606059, 0, 0.943178, 0.332289, -0.642788, -0.254887, 0.722861, 54, 42, 64)
+transform = Transform3D(0.766044, -0.212012, 0.606059, 0, 0.943178, 0.332289, -0.642788, -0.254887, 0.722861, 96, 76, 114)
 current = true
-fov = 52.0
+fov = 58.0
 
 [node name="Ground" type="MeshInstance3D" parent="EditorPreview"]
 mesh = SubResource("Box_ground")
@@ -294,3 +403,263 @@ position = Vector3(35, 1.6, -2)
 mesh = SubResource("Sphere_leaves")
 material_override = SubResource("Material_green")
 position = Vector3(35, 4.3, -2)
+
+[node name="People" type="Node3D" parent="EditorPreview"]
+position = Vector3(0, 0, 9)
+
+[node name="Player_Peter" parent="EditorPreview/People" instance=ExtResource("2_player")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.03, 1.03, 1.03)
+
+[node name="NPC_Civilian_Male" parent="EditorPreview/People" instance=ExtResource("3_npc_male")]
+position = Vector3(-4, 0, 1)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="NPC_Civilian_Female" parent="EditorPreview/People" instance=ExtResource("4_npc_female")]
+position = Vector3(4, 0, 1)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="NPC_VIP" parent="EditorPreview/People" instance=ExtResource("5_vip")]
+position = Vector3(-8, 0, 5)
+scale = Vector3(0.576, 0.576, 0.576)
+
+[node name="NPC_Bodyguard" parent="EditorPreview/People" instance=ExtResource("6_guard")]
+position = Vector3(8, 0, 5)
+scale = Vector3(0.1095, 0.1095, 0.1095)
+
+[node name="NPC_Walking_Civilian" parent="EditorPreview/People" instance=ExtResource("7_nathan")]
+position = Vector3(0, 0, 7)
+scale = Vector3(0.0102, 0.0102, 0.0102)
+
+[node name="Iron_Suit_Showcase" parent="EditorPreview/People" instance=ExtResource("8_iron_suit")]
+position = Vector3(12, 0, 2)
+scale = Vector3(40, 40, 40)
+
+[node name="VehicleGallery" type="Node3D" parent="EditorPreview"]
+position = Vector3(0, 0, 34)
+
+[node name="City_Cab" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(-49, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/City_Cab"]
+mesh = SubResource("Box_car_body")
+material_override = SubResource("Material_car_gold")
+position = Vector3(0, 0.7, 0)
+
+[node name="Cabin" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/City_Cab"]
+mesh = SubResource("Box_car_cabin")
+material_override = SubResource("Material_glass")
+position = Vector3(0, 1.35, -0.15)
+
+[node name="Wheels" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/City_Cab"]
+mesh = SubResource("Box_tire")
+material_override = SubResource("Material_tire")
+position = Vector3(0.95, 0.42, 0)
+
+[node name="Vapid_Stride" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(-35, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Vapid_Stride"]
+mesh = SubResource("Box_car_body")
+material_override = SubResource("Material_car_blue")
+position = Vector3(0, 0.7, 0)
+
+[node name="Cabin" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Vapid_Stride"]
+mesh = SubResource("Box_car_cabin")
+material_override = SubResource("Material_glass")
+position = Vector3(0, 1.35, -0.15)
+
+[node name="Granger_XL_SUV" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(-21, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Granger_XL_SUV"]
+mesh = SubResource("Box_car_suv")
+material_override = SubResource("Material_car_black")
+position = Vector3(0, 0.8, 0)
+
+[node name="Cabin" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Granger_XL_SUV"]
+mesh = SubResource("Box_car_roof_suv")
+material_override = SubResource("Material_glass")
+position = Vector3(0, 1.65, -0.15)
+
+[node name="Buffalo_GT_Sports" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(-7, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Buffalo_GT_Sports"]
+mesh = SubResource("Box_car_body")
+material_override = SubResource("Material_car")
+position = Vector3(0, 0.62, 0)
+
+[node name="Cabin" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Buffalo_GT_Sports"]
+mesh = SubResource("Box_car_coupe")
+material_override = SubResource("Material_glass")
+position = Vector3(0, 1.25, -0.15)
+
+[node name="Comet_Coupe" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(7, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Comet_Coupe"]
+mesh = SubResource("Box_car_coupe")
+material_override = SubResource("Material_car_silver")
+position = Vector3(0, 0.62, 0)
+
+[node name="Cabin" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Comet_Coupe"]
+mesh = SubResource("Box_car_cabin")
+material_override = SubResource("Material_glass")
+position = Vector3(0, 1.2, -0.25)
+
+[node name="Banshee_Sports" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(21, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Banshee_Sports"]
+mesh = SubResource("Box_car_coupe")
+material_override = SubResource("Material_car_white")
+position = Vector3(0, 0.62, 0)
+
+[node name="Cabin" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Banshee_Sports"]
+mesh = SubResource("Box_car_hyper")
+material_override = SubResource("Material_glass")
+position = Vector3(0, 1.12, -0.25)
+
+[node name="Adder_Hypercar" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(35, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Adder_Hypercar"]
+mesh = SubResource("Box_car_hyper")
+material_override = SubResource("Material_car_black")
+position = Vector3(0, 0.55, 0)
+
+[node name="Cabin" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Adder_Hypercar"]
+mesh = SubResource("Box_car_coupe")
+material_override = SubResource("Material_glass")
+position = Vector3(0, 1.0, -0.2)
+
+[node name="Vacca_Veloce_Hypercar" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(49, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Vacca_Veloce_Hypercar"]
+mesh = SubResource("Box_car_hyper")
+material_override = SubResource("Material_car_gold")
+position = Vector3(0, 0.55, 0)
+
+[node name="Cabin" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Vacca_Veloce_Hypercar"]
+mesh = SubResource("Box_car_coupe")
+material_override = SubResource("Material_glass")
+position = Vector3(0, 1.0, -0.2)
+
+[node name="Formula_1_McLaren" parent="EditorPreview/VehicleGallery" instance=ExtResource("9_f1")]
+position = Vector3(-46, 0.2, 19)
+scale = Vector3(32, 32, 32)
+
+[node name="Vortex_Bike" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(-31, 0, 19)
+
+[node name="Body" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Vortex_Bike"]
+mesh = SubResource("Box_bike_body")
+material_override = SubResource("Material_car_blue")
+position = Vector3(0, 0.95, 0)
+
+[node name="Seat" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Vortex_Bike"]
+mesh = SubResource("Box_bike_seat")
+material_override = SubResource("Material_tire")
+position = Vector3(0, 1.25, -0.6)
+
+[node name="FrontWheel" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Vortex_Bike"]
+mesh = SubResource("Cylinder_bike_tire")
+material_override = SubResource("Material_tire")
+position = Vector3(0, 0.43, 1.05)
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="RearWheel" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Vortex_Bike"]
+mesh = SubResource("Cylinder_bike_tire")
+material_override = SubResource("Material_tire")
+position = Vector3(0, 0.43, -0.95)
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Rhino_Tank" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(-14, 0, 19)
+
+[node name="Hull" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Rhino_Tank"]
+mesh = SubResource("Box_tank_hull")
+material_override = SubResource("Material_tank")
+position = Vector3(0, 1.1, 0)
+
+[node name="LeftTrack" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Rhino_Tank"]
+mesh = SubResource("Box_tank_track")
+material_override = SubResource("Material_tire")
+position = Vector3(-1.35, 0.5, 0)
+
+[node name="RightTrack" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Rhino_Tank"]
+mesh = SubResource("Box_tank_track")
+material_override = SubResource("Material_tire")
+position = Vector3(1.35, 0.5, 0)
+
+[node name="Turret" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Rhino_Tank"]
+mesh = SubResource("Cylinder_tank_turret")
+material_override = SubResource("Material_tank")
+position = Vector3(0, 1.95, -0.3)
+
+[node name="Cannon" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Rhino_Tank"]
+mesh = SubResource("Cylinder_tank_barrel")
+material_override = SubResource("Material_trim")
+position = Vector3(0, 2.05, 2.0)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="Boeing_787_Plane" parent="EditorPreview/VehicleGallery" instance=ExtResource("10_plane")]
+position = Vector3(3, 0.2, 19)
+scale = Vector3(0.16, 0.16, 0.16)
+
+[node name="Black_Hawk_Helicopter" parent="EditorPreview/VehicleGallery" instance=ExtResource("11_helicopter")]
+position = Vector3(19, 0.2, 19)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="Speedboat" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(35, 0, 19)
+
+[node name="Hull" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Speedboat"]
+mesh = SubResource("Box_boat_hull")
+material_override = SubResource("Material_boat")
+position = Vector3(0, 0.5, 0)
+
+[node name="Cabin" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Speedboat"]
+mesh = SubResource("Box_boat_cabin")
+material_override = SubResource("Material_glass")
+position = Vector3(0, 1.25, -0.2)
+
+[node name="Jetski" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(49, 0, 19)
+
+[node name="Hull" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Jetski"]
+mesh = SubResource("Box_jetski")
+material_override = SubResource("Material_car")
+position = Vector3(0, 0.45, 0)
+
+[node name="Submarine" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(63, 0, 19)
+
+[node name="Hull" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Submarine"]
+mesh = SubResource("Cylinder_submarine")
+material_override = SubResource("Material_car_blue")
+position = Vector3(0, 0.9, 0)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="Space_Shuttle" parent="EditorPreview/VehicleGallery" instance=ExtResource("12_shuttle")]
+position = Vector3(-30, 0, 44)
+scale = Vector3(3, 3, 3)
+
+[node name="Spacecraft" parent="EditorPreview/VehicleGallery" instance=ExtResource("13_spacecraft")]
+position = Vector3(0, 0, 44)
+scale = Vector3(0.18, 0.18, 0.18)
+
+[node name="Moon_Buggy" type="Node3D" parent="EditorPreview/VehicleGallery"]
+position = Vector3(30, 0, 44)
+
+[node name="Chassis" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Moon_Buggy"]
+mesh = SubResource("Box_buggy")
+material_override = SubResource("Material_car_white")
+position = Vector3(0, 0.8, 0)
+
+[node name="Rollbar" type="MeshInstance3D" parent="EditorPreview/VehicleGallery/Moon_Buggy"]
+mesh = SubResource("Box_buggy_roof")
+material_override = SubResource("Material_trim")
+position = Vector3(0, 1.7, 0)
